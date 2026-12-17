@@ -1,0 +1,19 @@
+title = "gitleaks config"
+[extend]
+useDefault = true
+
+[[rules]]
+id = "env-secret"
+description = "Env file secrets"
+regex = '''(?i)(api_key|secret|password|token)\s*=\s*['"]?[a-zA-Z0-9_\-]{16,}'''
+paths = ['''\.env$''']
+
+[[rules]]
+id = "pem-private-key"
+description = "PEM Private Key"
+regex = '''-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'''
+
+[[rules]]
+id = "bearer-token"
+description = "Bearer Token"
+regex = '''(?i)bearer\s+[a-zA-Z0-9\-._~+/]+=*'''
